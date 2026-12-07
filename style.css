@@ -42,3 +42,6 @@ textarea{display:block;width:100%;min-height:100px;margin:6px 0 16px;resize:vert
 
 /* Menu principal permanente e uniforme */
 body>header{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:10px clamp(12px,2.5vw,36px);background:#101b18fa;backdrop-filter:blur(10px)}body>header .brand{flex-shrink:0;font-size:clamp(15px,1.5vw,20px)}body>header nav{display:flex;flex:1 1 auto;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:4px;width:auto}body>header nav a{white-space:nowrap;font-size:13px;padding:7px 9px;border:1px solid transparent}body>header nav a[aria-current=page]{border-color:#a68b56;background:#d8bc8221;color:#ffe1a6}html{scroll-padding-top:115px}@media(max-width:1050px){body>header nav{flex-basis:100%;justify-content:center}body>header .brand{margin:auto}}@media(max-width:540px){body>header{padding:8px;gap:5px}body>header nav{gap:3px}body>header nav a{font-size:12px;padding:5px 6px}html{scroll-padding-top:155px}}@media print{body>header{display:none!important}}
+
+/* Oculta atalhos obsoletos apenas no menu principal */
+header nav a[href*="#dados"],header nav a[href*="#aventuras"]{display:none!important}
