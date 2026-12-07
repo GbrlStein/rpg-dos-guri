@@ -1,0 +1,12 @@
+window.JOGADOR={
+povos:{"Humano":["70–100","Adaptabilidade e diversidade cultural",["Combate marcial","Armas à distância","Tática","Magia"]],"Elfo":["400–700","Percepção e agilidade",["Arquearia","Esgrima","Furtividade","Magia natural ou arcana"]],"Anão":["250–400","Resistência e artesanato",["Armas pesadas","Escudos","Bestas","Magia rúnica"]],"Orc":["70–110","Força e vigor",["Impacto","Defesa","Combate móvel","Magia ancestral ou elemental"]],"Halfling":["100–150","Agilidade e discrição",["Armas leves","Precisão","Furtividade","Apoio"]],"Gnomo":["250–400","Inventividade e curiosidade",["Ilusão","Magia arcana","Engenharia","Ataques à distância"]],"Felino":["80–120","Agilidade e percepção",["Acrobacia","Furtividade","Ataques precisos"]],"Lupino":["80–120","Resistência e percepção sensorial",["Rastreamento","Coordenação","Combate móvel"]],"Aquático":["120–200","Adaptação anfíbia variável",["Natação","Lanças e tridentes","Defesa","Magia elemental"]]},
+arquetipos:{"Guerreiro":"Versatilidade marcial","Guardião":"Proteção de aliados","Duelista":"Precisão e técnica","Berserker":"Combate intenso","Patrulheiro":"Rastreamento e exploração","Ladino":"Discrição e perícia","Mago":"Estudo de fenômenos mágicos","Druida":"Conhecimento da natureza","Sacerdote":"Fé e auxílio à comunidade","Xamã":"Tradições ancestrais","Bardo":"Arte, conhecimento e influência","Artífice":"Criação e engenharia","Guerreiro arcano":"Integração de magia e combate"},
+magias:["Nenhuma","Arcana","Elemental","Natural","Ancestral","Divina","Vital","Necromancia"],
+origens:["Aurelion","Vharak","Sylvaran","Qadresh","Namaris","Desconhecida"],
+antecedentes:["Nobre","Soldado","Artesão","Mercador","Erudito","Caçador","Marinheiro","Religioso","Criminoso","Agricultor","Explorador","Aprendiz arcano"],
+qualidades:["Leal","Curioso","Corajoso","Generoso","Paciente","Inventivo","Disciplinado","Empático"],
+defeitos:["Impulsivo","Orgulhoso","Desconfiado","Teimoso","Imprudente","Inflexível","Distraído","Competitivo"],
+objetivos:["Encontrar uma pessoa desaparecida","Proteger sua comunidade","Recuperar uma relíquia familiar","Explorar terras desconhecidas","Dominar uma técnica","Restaurar sua reputação","Resolver um mistério antigo"],
+medos:["Perder alguém querido","Fracassar diante dos aliados","Ser traído","Perder a liberdade","Repetir um erro antigo","Esquecer suas origens"],
+vinculos:["Um mentor desaparecido","Uma comunidade natal","Um antigo companheiro","Uma promessa familiar","Uma dívida de gratidão","Uma rivalidade antiga"]
+};
