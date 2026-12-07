@@ -46,3 +46,17 @@ window.RPGArt=function(nome){
  frame.append(im);cap.textContent="Arte conceitual do universo";fig.append(frame,cap);
  im.addEventListener("error",()=>fig.replaceChildren(beforeRemainingCreatureArt(nome)),{once:true});return fig;
 };
+
+/* Última integração: cinco criaturas; preserva o Rastejante de Cristal original. */
+const initialCreatureCrops=["javali-selvagem","lobo-atroz","goblin","ogro",null,"grifo"];
+const beforeInitialCreatureArt=window.RPGArt;
+window.RPGArt=function(nome){
+ const id=nome.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-");
+ const i=initialCreatureCrops.indexOf(id);if(i<0)return beforeInitialCreatureArt(nome);
+ const fig=document.createElement("figure"),frame=document.createElement("div"),im=document.createElement("img"),cap=document.createElement("figcaption");
+ fig.className="reference-art";frame.style.cssText="position:relative;overflow:hidden;width:100%;aspect-ratio:1;border-radius:6px";
+ im.src="art/bestiario-inicial.png.png";im.alt="Arte conceitual: "+nome;im.loading="lazy";im.decoding="async";
+ im.style.cssText="position:absolute;display:block;max-width:none;max-height:none;width:300%;height:200%;left:"+(-100*(i%3))+"%;top:"+(-100*Math.floor(i/3))+"%;object-fit:fill;border:0;border-radius:0";
+ frame.append(im);cap.textContent="Arte conceitual do universo";fig.append(frame,cap);
+ im.addEventListener("error",()=>fig.replaceChildren(beforeInitialCreatureArt(nome)),{once:true});return fig;
+};
