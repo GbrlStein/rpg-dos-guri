@@ -27,3 +27,8 @@ window.RPGArt=function(nome){
  im.addEventListener("error",()=>{fig.replaceChildren(previousRPGArt(nome in sceneryCrops&&["Aurelion","Vharak","Sylvaran","Qadresh","Namaris"].includes(nome)?nome:"Aurelion"),document.createTextNode("Referência alternativa"));},{once:true});
  return fig;
 };
+
+/* Seis artes originais do bestiário, grade 3 × 2. */
+const creatureCrops=["rastejante-de-cristal","manticora","golem-de-pedra","vortice-de-areia","cervo-corrompido","caranguejo-de-couraca"];
+const priorCreatureArt=window.RPGArt;
+window.RPGArt=function(nome){const id=nome.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-");const i=creatureCrops.indexOf(id);if(i<0)return priorCreatureArt(nome);const fig=document.createElement("figure"),frame=document.createElement("div"),im=document.createElement("img"),cap=document.createElement("figcaption");fig.className="reference-art";frame.style.cssText="position:relative;overflow:hidden;width:100%;aspect-ratio:1;border-radius:6px";im.src="art/"+encodeURIComponent("Bestiário Fantástico em Seis Criaturas.png");im.alt="Arte conceitual: "+nome;im.loading="lazy";im.decoding="async";im.style.cssText="position:absolute;max-width:none;max-height:none;width:300%;height:200%;left:"+(-100*(i%3))+"%;top:"+(-100*Math.floor(i/3))+"%;object-fit:fill;border:0;border-radius:0";frame.append(im);cap.textContent="Arte conceitual do universo";fig.append(frame,cap);im.addEventListener("error",()=>fig.replaceChildren(priorCreatureArt(nome)),{once:true});return fig;};
