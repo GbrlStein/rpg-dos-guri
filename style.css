@@ -49,3 +49,19 @@ header nav a[href*="#dados"],header nav a[href*="#aventuras"]{display:none!impor
 /* Cabeçalhos ilustrados: 2 colunas, 4 linhas; cada página usa uma única célula. */
 .hero-inicio{--hero-x:0%;--hero-y:0%}.hero-enciclopedia{--hero-x:100%;--hero-y:0%}.hero-mestre{--hero-x:0%;--hero-y:33.3333%}.hero-jogador{--hero-x:100%;--hero-y:33.3333%}.hero-bestiario{--hero-x:0%;--hero-y:66.6667%}.hero-guias{--hero-x:100%;--hero-y:66.6667%}.hero-campanhas{--hero-x:0%;--hero-y:100%}.hero-atlas{--hero-x:100%;--hero-y:100%}
 section.hero[class*="hero-"]{background:linear-gradient(135deg,#142820,#213b30);isolation:isolate;overflow:hidden;min-height:330px;padding:clamp(35px,5vw,75px) 5%;border-color:#a18b60;position:relative}section.hero[class*="hero-"]::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(90deg,#101b18f5 0%,#101b18d9 27%,#101b1880 52%,#101b1810 100%),url("art/cabecalhos-rpg.webp");background-size:100% 100%,200% 400%;background-position:center,var(--hero-x) var(--hero-y);background-repeat:no-repeat}section.hero[class*="hero-"] h1{max-width:68%;text-shadow:0 2px 12px #000,0 1px 4px #000}section.hero[class*="hero-"] p{max-width:61%;text-shadow:0 1px 5px #000}section.hero[class*="hero-"] .button{position:relative;z-index:1;box-shadow:0 3px 12px #0005}@media(max-width:700px){section.hero[class*="hero-"]{padding:40px 22px 25px;min-height:0}section.hero[class*="hero-"]::before{background-image:linear-gradient(180deg,#101b1850,#101b18d9 50%,#101b18f5),url("art/cabecalhos-rpg.webp")}section.hero[class*="hero-"] h1,section.hero[class*="hero-"] p{max-width:100%}}
+
+/* Miniaturas ilustradas do menu principal — 1.6.5 */
+body>header nav a{--thumb-x:0%;--thumb-y:0%;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:42px;padding:9px 13px;border:1px solid #8e79556b;border-radius:6px;background:#17251f;color:#fff0d3;font-weight:650;text-shadow:0 1px 3px #000,0 0 6px #000;box-shadow:0 2px 6px #0004;transition:border-color .15s,box-shadow .15s}
+body>header nav a::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(180deg,#10171340,#0a100dd4),url("art/cabecalhos-rpg.webp");background-size:100% 100%,200% 400%;background-position:center,var(--thumb-x) var(--thumb-y);background-repeat:no-repeat}
+body>header nav a[href^="index.html"]{--thumb-x:0%;--thumb-y:0%}
+body>header nav a[href^="enciclopedia.html"]{--thumb-x:100%;--thumb-y:0%}
+body>header nav a[href^="mestre.html"]{--thumb-x:0%;--thumb-y:33.3333%}
+body>header nav a[href^="jogador.html"]{--thumb-x:100%;--thumb-y:33.3333%}
+body>header nav a[href^="bestiario.html"]{--thumb-x:0%;--thumb-y:66.6667%}
+body>header nav a[href^="guias.html"]{--thumb-x:100%;--thumb-y:66.6667%}
+body>header nav a[href^="campanhas.html"]{--thumb-x:0%;--thumb-y:100%}
+body>header nav a[href^="atlas.html"]{--thumb-x:100%;--thumb-y:100%}
+body>header nav a:hover,body>header nav a:focus-visible{border-color:#e4cb97;color:#fff5db;box-shadow:0 0 8px #d8bc8240}body>header nav a:hover::before,body>header nav a:focus-visible::before{background-image:linear-gradient(180deg,#10171318,#0a100daa),url("art/cabecalhos-rpg.webp")}
+body>header nav a[aria-current=page]{border-color:#e4cb97;color:#fff1c4;box-shadow:0 0 0 1px #d8bc8260,0 3px 10px #0005}
+body>header nav a[aria-current=page]::before{background-image:linear-gradient(180deg,#634b1820,#181308a8),url("art/cabecalhos-rpg.webp")}
+@media(max-width:540px){body>header nav a{min-height:36px;font-size:12px;padding:6px 9px}}
