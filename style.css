@@ -74,3 +74,12 @@ main .tile:not(.atlas-map){box-shadow:0 7px 22px #0004,inset 0 1px 0 #d8bc8210}
 body>footer{background:#101b18e8}
 @media(max-width:700px){body{background-position:center,center;background-size:cover,auto 100vh}main>section:not(.hero){padding:18px 14px;margin-top:16px}}
 @media print{html,body{background:#fff!important}main>section:not(.hero){background:none;box-shadow:none;border:0;padding:0;margin:0}}
+
+/* Selo Arcano — identidade exclusiva da marca RPG DOS GURI */
+body>header .brand.arcane-brand{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex-shrink:0;white-space:nowrap;font-family:"IM Fell English SC",Georgia,serif;font-weight:400;font-size:clamp(22px,2.05vw,31px);line-height:1.18;letter-spacing:.025em;color:#e6c889;text-shadow:0 1px #93703a,0 2px #61451f,0 4px 6px #000;text-transform:uppercase}
+.arcane-brand .brand-wordmark{display:flex;align-items:center;gap:.26em}
+.arcane-brand .brand-star{font-family:Georgia,serif;font-size:.65em;color:#d5b77d}
+.arcane-brand .brand-ornament{display:flex;align-items:center;justify-content:center;gap:7px;width:78%;color:#ad925b;font:10px/1 Georgia,serif;text-shadow:none}
+.arcane-brand .brand-ornament::before,.arcane-brand .brand-ornament::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#ad925b)}
+.arcane-brand .brand-ornament::after{background:linear-gradient(90deg,#ad925b,transparent)}
+@media(max-width:540px){body>header .brand.arcane-brand{font-size:23px}}
