@@ -10,7 +10,7 @@ function render(){ $("resultados").replaceChildren();estado.forEach(item=>{const
 function gerar(){estado.forEach(sortear);render();$("status").textContent="Aventura sorteada."}
 $("sortear").addEventListener("click",gerar);
 $("regiao").addEventListener("change",()=>{estado[0].travado=false;sortear(estado[0]);render();$("status").textContent="Localização atualizada para o continente selecionado."});
-function resumo(){return ["CENTRAL DIGITAL RPG — AVENTURA","Continente: "+$("regiao").value,"Estilo: "+$("estilo").value,"Jogadores: "+Math.max(1,Math.min(12,Math.trunc(Number($("jogadores").value)||1))),"Ameaça: "+$("ameaca").value,"Duração: "+$("duracao").value,"",...estado.map(e=>e.nome+": "+e.valor),"","Sugestão narrativa; adapte ao sistema de regras escolhido."].join("\n")}
+function resumo(){return ["RPG dos guri — AVENTURA","Continente: "+$("regiao").value,"Estilo: "+$("estilo").value,"Jogadores: "+Math.max(1,Math.min(12,Math.trunc(Number($("jogadores").value)||1))),"Ameaça: "+$("ameaca").value,"Duração: "+$("duracao").value,"",...estado.map(e=>e.nome+": "+e.valor),"","Sugestão narrativa; adapte ao sistema de regras escolhido."].join("\n")}
 $("copiar").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(resumo());$("status").textContent="Resultado copiado."}catch{ $("status").textContent="Não foi possível copiar. Use a opção de baixar a aventura."}});
 $("baixar").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([resumo()],{type:"text/plain;charset=utf-8"}));const link=criar("a");link.href=url;link.download="aventura-rpg.txt";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 estado.forEach(sortear);render();
