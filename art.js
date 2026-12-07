@@ -32,3 +32,17 @@ window.RPGArt=function(nome){
 const creatureCrops=["rastejante-de-cristal","manticora","golem-de-pedra","vortice-de-areia","cervo-corrompido","caranguejo-de-couraca"];
 const priorCreatureArt=window.RPGArt;
 window.RPGArt=function(nome){const id=nome.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-");const i=creatureCrops.indexOf(id);if(i<0)return priorCreatureArt(nome);const fig=document.createElement("figure"),frame=document.createElement("div"),im=document.createElement("img"),cap=document.createElement("figcaption");fig.className="reference-art";frame.style.cssText="position:relative;overflow:hidden;width:100%;aspect-ratio:1;border-radius:6px";im.src="art/"+encodeURIComponent("Bestiário Fantástico em Seis Criaturas.png");im.alt="Arte conceitual: "+nome;im.loading="lazy";im.decoding="async";im.style.cssText="position:absolute;max-width:none;max-height:none;width:300%;height:200%;left:"+(-100*(i%3))+"%;top:"+(-100*Math.floor(i/3))+"%;object-fit:fill;border:0;border-radius:0";frame.append(im);cap.textContent="Arte conceitual do universo";fig.append(frame,cap);im.addEventListener("error",()=>fig.replaceChildren(priorCreatureArt(nome)),{once:true});return fig;};
+
+/* Segunda grade original do bestiário — cinco criaturas e uma variante não utilizada. */
+const remainingCreatureCrops=["troll","ent-ancestral","dragao-ancestral","enguia-de-nevoa","esqueleto-animado"];
+const beforeRemainingCreatureArt=window.RPGArt;
+window.RPGArt=function(nome){
+ const id=nome.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-");
+ const i=remainingCreatureCrops.indexOf(id);if(i<0)return beforeRemainingCreatureArt(nome);
+ const fig=document.createElement("figure"),frame=document.createElement("div"),im=document.createElement("img"),cap=document.createElement("figcaption");
+ fig.className="reference-art";frame.style.cssText="position:relative;overflow:hidden;width:100%;aspect-ratio:1;border-radius:6px";
+ im.src="art/bestiario-restante.png.png";im.alt="Arte conceitual: "+nome;im.loading="lazy";im.decoding="async";
+ im.style.cssText="position:absolute;display:block;max-width:none;max-height:none;width:300%;height:200%;left:"+(-100*(i%3))+"%;top:"+(-100*Math.floor(i/3))+"%;object-fit:fill;border:0;border-radius:0";
+ frame.append(im);cap.textContent="Arte conceitual do universo";fig.append(frame,cap);
+ im.addEventListener("error",()=>fig.replaceChildren(beforeRemainingCreatureArt(nome)),{once:true});return fig;
+};
