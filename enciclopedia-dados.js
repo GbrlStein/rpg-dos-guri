@@ -27,27 +27,27 @@ window.ENCICLOPEDIA=[
   {
     "categoria": "Continentes",
     "titulo": "Aurelion",
-    "texto": "Reinos tradicionais, cidades comerciais e disputas políticas. Aventuras podem envolver alianças, fronteiras, intrigas e antigas fortalezas."
+    "texto": "Região centro-ocidental da massa continental principal, com planícies férteis, cidades comerciais e fortalezas. Liga Vharak, Sylvaran, Qadresh e a costa oriental por rotas terrestres."
   },
   {
     "categoria": "Continentes",
     "titulo": "Vharak",
-    "texto": "Montanhas, clima rigoroso e tradições de clãs. Minas, passagens nevadas e fortalezas oferecem oportunidades de exploração e sobrevivência."
+    "texto": "Região setentrional montanhosa, fria, com clãs, minas e vales. Passagens terrestres conectam seus assentamentos a Aurelion e Namaris."
   },
   {
     "categoria": "Continentes",
     "titulo": "Sylvaran",
-    "texto": "Florestas antigas e tradições de magia natural. Santuários, comunidades silvestres e ruínas ocultas oferecem histórias de exploração e mistério."
+    "texto": "Região sudoeste de florestas antigas e magia natural, ligada por terra a Aurelion e Qadresh."
   },
   {
     "categoria": "Continentes",
     "titulo": "Qadresh",
-    "texto": "Desertos, rotas de caravanas e vestígios de civilizações antigas. Oásis, mercados e ruínas soterradas favorecem aventuras de comércio, investigação e descoberta."
+    "texto": "Região sudeste de desertos, oásis e ruínas, atravessada por caravanas que conectam o interior à costa."
   },
   {
     "categoria": "Continentes",
     "titulo": "Namaris",
-    "texto": "Ilhas, navegação e comércio marítimo. Portos, arquipélagos e disputas por rotas favorecem viagens, exploração e conflitos navais."
+    "texto": "Região marítima oriental formada por costa continental, penínsulas e arquipélagos próximos, com portos e navegação comercial."
   },
   {
     "categoria": "Povos jogáveis",
@@ -363,5 +363,10 @@ window.ENCICLOPEDIA=[
     "categoria": "Organizações",
     "titulo": "Herdeiros de Aethrion",
     "texto": "Facção interessada em vestígios de poderes antigos. Perfil proposto; objetivos e integrantes podem variar."
+  },
+  {
+    "categoria": "Geografia",
+    "titulo": "Massa continental principal",
+    "texto": "As cinco grandes regiões integram uma massa terrestre predominante; Namaris inclui ilhas periféricas. A distribuição esquemática pode ser consultada no atlas. Fronteiras, distâncias e capitais ainda não são definitivas."
   }
 ];
