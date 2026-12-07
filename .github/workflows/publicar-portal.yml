@@ -1,0 +1,51 @@
+name: Publicar portal RPG
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: rpg-pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Verificar arquivos e preparar portal
+        run: |
+          set -eu
+          for page in index enciclopedia mestre jogador bestiario guias campanhas atlas; do
+            test -s "$page.html"
+          done
+          test -s style.css
+          test -s art/povos-rpg.webp
+          test -s art/povos-rpg-complemento.webp
+          test -s art/cabecalhos-rpg.webp
+          for script in *.js; do
+            node --check "$script"
+          done
+          mkdir -p _site
+          cp *.html *.css *.js _site/
+          cp -R art _site/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar site
+        id: deployment
+        uses: actions/deploy-pages@v4
