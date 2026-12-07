@@ -14,10 +14,17 @@ const themes=["cronicas"];const raceArt={"Humano":"Humanos","Elfo":"Elfos","Anã
 const originalFeminine=new Set(["Elfo","Gnomo","Aquático"]);
 const portraitOrder=["Humano","Elfo","Anão","Orc","Halfling","Gnomo","Felino","Lupino","Aquático"];
 function genderArt(povo,genero){
- const i=portraitOrder.indexOf(povo),original=()=>window.RPGArt(raceArt[povo]);
- if(i<0||!["Masculino","Feminino"].includes(genero)||(genero==="Feminino")===originalFeminine.has(povo))return original();
+ const i=portraitOrder.indexOf(povo);
+ if(i<0)return window.RPGArt(raceArt[povo]);
+ const g=String(genero||"").trim().toLowerCase();
+ const alternate=g==="feminino"?!originalFeminine.has(povo):g==="masculino"?originalFeminine.has(povo):false;
  const fig=el("figure"),frame=el("div"),im=el("img"),cap=el("figcaption");
- fig.className="reference-art";frame.className="portrait-crop";im.alt="Referência artística: "+povo+" — "+genero;im.src="art/povos-rpg-complemento.webp";im.loading="lazy";im.decoding="async";im.style.left=(-100*(i%3))+"%";im.style.top=(-100*Math.floor(i/3))+"%";cap.textContent="Arte conceitual do universo";frame.append(im);fig.append(frame,cap);im.addEventListener("error",()=>fig.replaceWith(original()),{once:true});return fig;
+ fig.className="reference-art";frame.className="portrait-crop";frame.style.cssText="position:relative;width:100%;aspect-ratio:1;overflow:hidden";
+ im.alt="Referência artística: "+povo+(g?" — "+g:"");
+ im.style.cssText="position:absolute;display:block;width:300%;height:300%;max-width:none;max-height:none;object-fit:fill;left:"+(-100*(i%3))+"%;top:"+(-100*Math.floor(i/3))+"%";
+ im.src="art/"+(alternate?"povos-rpg-complemento.webp":"povos-rpg.webp")+"?v=168";
+ im.loading="eager";frame.append(im);cap.textContent="Arte conceitual: "+povo+(g?" • "+g:"");fig.append(frame,cap);
+ im.addEventListener("error",()=>{cap.textContent="Não foi possível carregar o retrato. Atualize a página.";},{once:true});return fig;
 }
 
 function read(){const c={};for(const n of fields)c[n]=input(n).value.trim();c.resumoSimplificado=true;c.retrato=portrait;c.aptidoes=[...$("aptidoes").querySelectorAll("input:checked")].map(x=>x.value);return c}
@@ -45,7 +52,8 @@ function setCharacter(c,id=null){current=id;portraitJob++;portrait=c.retrato||""
 function newSheet(){current=null;portraitJob++;portrait="";form.reset();$("statusRetrato").textContent="Referência artística do povo selecionado.";showPovo();showArq();preview();msg("Nova ficha iniciada.")}
 function renderSaved(){const area=$("salvos");area.replaceChildren();try{const list=load();if(!list.length)area.append(el("p","Nenhum personagem salvo."));for(const item of list){let c;try{c=sanitize(item.character)}catch{continue}const card=el("article");card.className="tile saved-item";const actions=el("div");actions.className="actions";const view=el("button","Ver ficha"),open=el("button","Editar"),del=el("button","Excluir");view.addEventListener("click",()=>{if(!confirm("Abrir personagem? Alterações não salvas no editor serão substituídas."))return;setCharacter(c,item.id);$("ficha-individual").scrollIntoView({behavior:"smooth"});});del.className="secondary";open.addEventListener("click",()=>{if(confirm("Carregar personagem para edição? Alterações não salvas serão substituídas."))setCharacter(c,item.id)});del.addEventListener("click",()=>{if(!confirm("Excluir "+c.nome+" deste navegador?"))return;try{store(load().filter(x=>x.id!==item.id));if(current===item.id)current=null;renderSaved();$("statusImport").textContent="Ficha excluída."}catch(e){$("statusImport").textContent="Não foi possível excluir: "+e.message}});actions.append(view,open,del);const portraitBox=el("div");portraitBox.className="saved-portrait";portraitBox.append(portraitNode(c));card.append(portraitBox,el("h3",c.nome),el("p",c.povo+" • "+c.arquetipo),actions);area.append(card)}}catch(e){area.append(el("p","Armazenamento indisponível. Exporte suas fichas em arquivo."))}}
 form.addEventListener("submit",e=>{e.preventDefault();try{const c=sanitize(read()),list=load(),id=current||((crypto.randomUUID&&crypto.randomUUID())||Date.now()+"-"+Math.random());const old=list.find(x=>x.id===id);const item={id,character:{...(old?.character||{}),...c},updated:new Date().toISOString()};const idx=list.findIndex(x=>x.id===id);if(idx<0)list.push(item);else list[idx]=item;store(list);current=id;renderSaved();msg("Personagem salvo neste navegador.")}catch(e){msg("Não foi possível salvar: "+e.message)}});
-$("genero").addEventListener("change",()=>{const selected=[...$("aptidoes").querySelectorAll("input:checked")].map(x=>x.value);showPovo(selected);preview()});
+function refreshGender(){const selected=[...$("aptidoes").querySelectorAll("input:checked")].map(x=>x.value);showPovo(selected);preview()}
+$("genero").addEventListener("change",refreshGender);$("genero").addEventListener("input",refreshGender);
 $("povo").addEventListener("change",()=>{showPovo();preview()});$("arquetipo").addEventListener("change",()=>{showArq();preview()});form.addEventListener("input",preview);form.addEventListener("change",preview);
 $("novo").addEventListener("click",()=>{if(confirm("Iniciar nova ficha? Exporte ou salve alterações que queira preservar."))newSheet()});
 function download(data,type,extension){const c=read(),url=URL.createObjectURL(new Blob([data],{type})),a=el("a");a.href=url;a.download=(c.nome.replace(/[^\p{L}\p{N}_-]+/gu,"-").slice(0,70)||"personagem")+"."+extension;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
