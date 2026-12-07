@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const {continentes,categorias}=window.RPG;
 const criar=(tag,txt)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;return e};
-continentes.forEach(c=>{const opt=criar("option",c.nome);$("regiao").append(opt);const card=criar("article");card.className="tile";card.append(criar("h3",c.nome),criar("p",c.descricao));$("continentes").append(card)});
+continentes.forEach(c=>{const opt=criar("option",c.nome);$("regiao").append(opt);const card=criar("article");card.className="tile";card.append(window.RPGArt(c.nome),criar("h3",c.nome),criar("p",c.descricao));$("continentes").append(card)});
 const regiao=()=>continentes.find(c=>c.nome===$("regiao").value)||continentes[0];
 const estado=[{nome:"Localização",opcoes:()=>regiao().locais},...categorias.map(c=>({nome:c.nome,opcoes:()=>c.opcoes}))].map(c=>({...c,valor:"",travado:false}));
 const sortear=(item)=>{if(item.travado)return;const op=item.opcoes();const outras=op.filter(x=>x!==item.valor);const lista=outras.length?outras:op;item.valor=lista[Math.floor(Math.random()*lista.length)]};
