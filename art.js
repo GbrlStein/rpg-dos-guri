@@ -13,3 +13,17 @@ window.RPGArt=function(nome){
  if(i>=0){const frame=document.createElement("div");frame.className="portrait-crop";img.src="art/povos-rpg.webp";img.style.left=(-100*(i%3))+"%";img.style.top=(-100*Math.floor(i/3))+"%";frame.append(img);wrap.append(frame);caption.textContent="Arte conceitual do universo";}else{img.className="artwork";img.src='art/criaturas/'+id+'.webp';wrap.append(img);const src=document.createElement("a");src.href=a.source;src.target="_blank";src.rel="noopener noreferrer";src.textContent=a.artist+" · The Battle for Wesnoth";const lic=document.createElement("a");lic.href=a.licenseUrl;lic.target="_blank";lic.rel="noopener noreferrer";lic.textContent=a.license;caption.append(src,document.createTextNode(" · "),lic);}
  wrap.append(caption);img.addEventListener("error",()=>{wrap.replaceChildren(originalArt(nome));},{once:true});return wrap;
 };
+
+/* Arte original dos cinco continentes e quinze destinos: recortes calibrados em 1536 × 1024. */
+const sceneryCrops={"Aurelion":[5,5,300,288],"Vharak":[313,5,298,288],"Sylvaran":[620,5,299,288],"Qadresh":[927,5,298,288],"Namaris":[1233,5,298,288],"Ponte das Coroas":[5,303,300,212],"Passo de Pedrafria":[313,303,298,212],"Bosque dos Ecos":[620,303,299,212],"Oásis da Lua":[927,303,298,212],"Farol das Brumas":[1233,303,298,212],"Fortaleza do Alvorecer":[5,527,300,207],"Vale das Geadas":[313,527,298,207],"Lago Velado":[620,527,299,207],"Cânion dos Ventos":[927,527,298,207],"Ilha do Horizonte":[1233,527,298,207],"Estrada dos Mercadores":[5,744,300,252],"Mina do Eco":[313,744,298,252],"Santuário das Raízes":[620,744,299,252],"Ruínas de Âmbar":[927,744,298,252],"Porto das Sete Velas":[1233,744,298,252]};
+const previousRPGArt=window.RPGArt;
+window.RPGArt=function(nome){
+ const crop=sceneryCrops[nome];if(!crop)return previousRPGArt(nome);
+ const [x,y,w,h]=crop,fig=document.createElement("figure"),frame=document.createElement("div"),im=document.createElement("img"),cap=document.createElement("figcaption");
+ fig.className="reference-art scenery-art";frame.style.cssText="position:relative;overflow:hidden;width:100%;border-radius:6px;aspect-ratio:"+w+"/"+h;
+ im.alt="Arte conceitual de "+nome;im.loading="lazy";im.decoding="async";im.src="art/cenarios-rpg.webp";
+ im.style.cssText="position:absolute;display:block;max-width:none;max-height:none;width:"+(1536/w*100)+"%;height:"+(1024/h*100)+"%;left:"+(-x/w*100)+"%;top:"+(-y/h*100)+"%;object-fit:fill;border:0;border-radius:0;";
+ frame.append(im);cap.textContent="Arte conceitual do universo";fig.append(frame,cap);
+ im.addEventListener("error",()=>{fig.replaceChildren(previousRPGArt(nome in sceneryCrops&&["Aurelion","Vharak","Sylvaran","Qadresh","Namaris"].includes(nome)?nome:"Aurelion"),document.createTextNode("Referência alternativa"));},{once:true});
+ return fig;
+};
