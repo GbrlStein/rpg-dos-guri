@@ -21,3 +21,6 @@ button,.button{background:linear-gradient(120deg,#e4cb97,#c1a26a);border:1px sol
 footer{border-top:1px solid #9b805c44;background:#0b1311;letter-spacing:.025em}
 @media(max-width:700px){header{position:static;padding:12px 16px}nav{width:100%;gap:4px}nav a{padding:7px 8px;font-size:13px}main{padding:16px}.hero{padding:45px 22px;min-height:0;background-image:linear-gradient(90deg,#0e1b17ed,#0e1b17a0),url("art/portal.svg")}section{padding:30px 0}.tile{padding:15px}.hero .button{width:100%;text-align:center}.filters{gap:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Edição 1.0 */
+textarea{display:block;width:100%;min-height:100px;margin:6px 0 16px;resize:vertical;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit}input[type=file]{max-width:100%;font-size:14px}#mestre>.tile,#jogador>.tile{margin:15px 0}dt{font-weight:bold;color:var(--gold)}dd{margin:0 0 10px}nav a:focus-visible{outline-offset:1px}
