@@ -1,4 +1,4 @@
-window.ENCICLOPEDIA = [
+window.ENCICLOPEDIA=[
   {
     "categoria": "Fundamentos",
     "titulo": "O mundo material",
@@ -165,11 +165,6 @@ window.ENCICLOPEDIA = [
     "texto": "Véu Cinzento, Mãos de Obsidiana, Círculo do Último Selo, Companhia da Lâmina Livre e Herdeiros de Aethrion são propostas de grupos para desenvolver em campanhas."
   },
   {
-    "categoria": "Nações e culturas",
-    "titulo": "Catálogo em consolidação",
-    "texto": "A distribuição de nações, capitais, fronteiras e culturas específicas será consolidada antes da publicação de um mapa político definitivo. Os continentes já fornecem referências para campanhas independentes."
-  },
-  {
     "categoria": "Criaturas",
     "titulo": "Dragões ancestrais",
     "texto": "Criaturas extremamente raras, antigas e inteligentes. Não são ancestrais de povos jogáveis. A presença de um dragão deve ter peso narrativo."
@@ -178,5 +173,195 @@ window.ENCICLOPEDIA = [
     "categoria": "Criaturas",
     "titulo": "Diversidade de criaturas",
     "texto": "Fauna natural, bestas fantásticas, povos inteligentes, manifestações elementais materiais, mortos-vivos, seres artificiais, ancestrais e corrompidos. O bestiário detalhado será um módulo próprio."
+  },
+  {
+    "categoria": "Cronologia",
+    "titulo": "1. Era Primordial",
+    "texto": "Os primeiros registros são fragmentários. Formação de paisagens, fenômenos mágicos antigos e criaturas ancestrais pertencem a esta era, sem uma cosmologia comprovada. Referência histórica de trabalho; datas absolutas não fixadas."
+  },
+  {
+    "categoria": "Cronologia",
+    "titulo": "2. Era Primeiros Povos",
+    "texto": "Comunidades se estabelecem, desenvolvem línguas, técnicas, tradições mágicas e rotas locais. Referência histórica de trabalho; datas absolutas não fixadas."
+  },
+  {
+    "categoria": "Cronologia",
+    "titulo": "3. Era Grandes Impérios",
+    "texto": "Expansão de estados, comércio, infraestrutura e centros de conhecimento; conflitos e rivalidades deixam vestígios. Referência histórica de trabalho; datas absolutas não fixadas."
+  },
+  {
+    "categoria": "Cronologia",
+    "titulo": "4. Era Declínio e Reconstrução",
+    "texto": "Ruínas, migrações e reorganização política sucedem a fragmentação de antigos poderes. Causas e datas permanecem abertas. Referência histórica de trabalho; datas absolutas não fixadas."
+  },
+  {
+    "categoria": "Cronologia",
+    "titulo": "5. Era Prosperidade e Descobertas",
+    "texto": "Era atual: expansão de rotas, exploração de regiões pouco conhecidas, rivalidades e recuperação de conhecimentos antigos. Referência histórica de trabalho; datas absolutas não fixadas."
+  },
+  {
+    "categoria": "Nações e culturas",
+    "titulo": "Valtheris",
+    "texto": "Aurelion — Reino de fortalezas, agricultura e diplomacia. Perfil cultural proposto para campanhas; fronteiras, capitais e governantes permanecem em aberto."
+  },
+  {
+    "categoria": "Nações e culturas",
+    "titulo": "Eryndor",
+    "texto": "Aurelion — Tradições militares e proteção de fronteiras. Perfil cultural proposto para campanhas; fronteiras, capitais e governantes permanecem em aberto."
+  },
+  {
+    "categoria": "Nações e culturas",
+    "titulo": "Merídia",
+    "texto": "Aurelion — Mercados urbanos, rios e negociação. Perfil cultural proposto para campanhas; fronteiras, capitais e governantes permanecem em aberto."
+  },
+  {
+    "categoria": "Nações e culturas",
+    "titulo": "Lethariel",
+    "texto": "Aurelion — Centros de estudo, artes e jardins. Perfil cultural proposto para campanhas; fronteiras, capitais e governantes permanecem em aberto."
+  },
+  {
+    "categoria": "Nações e culturas",
+    "titulo": "Khordum",
+    "texto": "Aurelion — Ofícios minerais, engenharia e comércio. Perfil cultural proposto para campanhas; fronteiras, capitais e governantes permanecem em aberto."
+  },
+  {
+    "categoria": "Nações e culturas",
+    "titulo": "Skeldr",
+    "texto": "Vharak — Comunidades adaptadas ao inverno. Perfil cultural proposto para campanhas; fronteiras, capitais e governantes permanecem em aberto."
+  },
+  {
+    "categoria": "Nações e culturas",
+    "titulo": "Durnak",
+    "texto": "Vharak — Mineração e cidadelas montanhosas. Perfil cultural proposto para campanhas; fronteiras, capitais e governantes permanecem em aberto."
+  },
+  {
+    "categoria": "Nações e culturas",
+    "titulo": "Hrothgar",
+    "texto": "Vharak — Alianças de clãs e tradições orais. Perfil cultural proposto para campanhas; fronteiras, capitais e governantes permanecem em aberto."
+  },
+  {
+    "categoria": "Nações e culturas",
+    "titulo": "Liga de Veyr",
+    "texto": "Vharak — Cooperação entre comunidades e rotas de passagem. Perfil cultural proposto para campanhas; fronteiras, capitais e governantes permanecem em aberto."
+  },
+  {
+    "categoria": "Nações e culturas",
+    "titulo": "Eldoria",
+    "texto": "Sylvaran — Comunidades florestais e pactos de proteção. Perfil cultural proposto para campanhas; fronteiras, capitais e governantes permanecem em aberto."
+  },
+  {
+    "categoria": "Nações e culturas",
+    "titulo": "Thamoria",
+    "texto": "Sylvaran — Intercâmbio entre assentamentos e bosques. Perfil cultural proposto para campanhas; fronteiras, capitais e governantes permanecem em aberto."
+  },
+  {
+    "categoria": "Nações e culturas",
+    "titulo": "Sahr’Kesh",
+    "texto": "Sylvaran — Trilhas comerciais e diversidade cultural. Perfil cultural proposto para campanhas; fronteiras, capitais e governantes permanecem em aberto."
+  },
+  {
+    "categoria": "Nações e culturas",
+    "titulo": "Círculos de Vael’Tharyn",
+    "texto": "Sylvaran — Conselhos e tradições de magia natural. Perfil cultural proposto para campanhas; fronteiras, capitais e governantes permanecem em aberto."
+  },
+  {
+    "categoria": "Nações e culturas",
+    "titulo": "Zharak",
+    "texto": "Qadresh — Cidades fortificadas e rotas desérticas. Perfil cultural proposto para campanhas; fronteiras, capitais e governantes permanecem em aberto."
+  },
+  {
+    "categoria": "Nações e culturas",
+    "titulo": "Namar",
+    "texto": "Qadresh — Oásis, irrigação e mercados. Perfil cultural proposto para campanhas; fronteiras, capitais e governantes permanecem em aberto."
+  },
+  {
+    "categoria": "Nações e culturas",
+    "titulo": "Kharum",
+    "texto": "Qadresh — Caravanas e conhecimento de ruínas. Perfil cultural proposto para campanhas; fronteiras, capitais e governantes permanecem em aberto."
+  },
+  {
+    "categoria": "Nações e culturas",
+    "titulo": "Orzath",
+    "texto": "Qadresh — Centros de artesanato e disputa por recursos. Perfil cultural proposto para campanhas; fronteiras, capitais e governantes permanecem em aberto."
+  },
+  {
+    "categoria": "Nações e culturas",
+    "titulo": "Thalassar",
+    "texto": "Namaris — Portos e navegação comercial. Perfil cultural proposto para campanhas; fronteiras, capitais e governantes permanecem em aberto."
+  },
+  {
+    "categoria": "Nações e culturas",
+    "titulo": "Nerathis",
+    "texto": "Namaris — Comunidades costeiras e saber marítimo. Perfil cultural proposto para campanhas; fronteiras, capitais e governantes permanecem em aberto."
+  },
+  {
+    "categoria": "Nações e culturas",
+    "titulo": "República das Sete Ilhas",
+    "texto": "Namaris — Confederação insular e diplomacia naval. Perfil cultural proposto para campanhas; fronteiras, capitais e governantes permanecem em aberto."
+  },
+  {
+    "categoria": "Nações e culturas",
+    "titulo": "Varkesh",
+    "texto": "Namaris — Rotas remotas e comunidades marítimas. Perfil cultural proposto para campanhas; fronteiras, capitais e governantes permanecem em aberto."
+  },
+  {
+    "categoria": "Geografia",
+    "titulo": "Mar das Coroas",
+    "texto": "Rotas comerciais e circulação entre portos conhecidos. Localização cartográfica de trabalho."
+  },
+  {
+    "categoria": "Geografia",
+    "titulo": "Oceano Exterior",
+    "texto": "Águas abertas e regiões ainda pouco mapeadas. Localização cartográfica de trabalho."
+  },
+  {
+    "categoria": "Geografia",
+    "titulo": "Mar das Brumas",
+    "texto": "Área marítima associada a relatos de neblina, navegação incerta e exploração. Localização cartográfica de trabalho."
+  },
+  {
+    "categoria": "Religiões e filosofias",
+    "titulo": "Cultos cívicos",
+    "texto": "Ritos comunitários, festas e juramentos associados à proteção de cidades e à memória coletiva. Modelo cultural proposto; nenhuma crença possui comprovação universal."
+  },
+  {
+    "categoria": "Religiões e filosofias",
+    "titulo": "Tradições ancestrais",
+    "texto": "Respeito aos antepassados, transmissão de histórias e responsabilidades entre gerações. Modelo cultural proposto; nenhuma crença possui comprovação universal."
+  },
+  {
+    "categoria": "Religiões e filosofias",
+    "titulo": "Cultos da natureza",
+    "texto": "Veneração de ciclos naturais, lugares sagrados e equilíbrio ambiental. Modelo cultural proposto; nenhuma crença possui comprovação universal."
+  },
+  {
+    "categoria": "Religiões e filosofias",
+    "titulo": "Escolas filosóficas",
+    "texto": "Estudo da ética, da magia e da condição mortal sem exigir crença em entidades divinas. Modelo cultural proposto; nenhuma crença possui comprovação universal."
+  },
+  {
+    "categoria": "Organizações",
+    "titulo": "Véu Cinzento",
+    "texto": "Rede de informação e intermediários. Perfil proposto; objetivos e integrantes podem variar."
+  },
+  {
+    "categoria": "Organizações",
+    "titulo": "Mãos de Obsidiana",
+    "texto": "Interesses clandestinos em relíquias e comércio. Perfil proposto; objetivos e integrantes podem variar."
+  },
+  {
+    "categoria": "Organizações",
+    "titulo": "Círculo do Último Selo",
+    "texto": "Grupo dedicado a preservar ou ocultar conhecimentos perigosos. Perfil proposto; objetivos e integrantes podem variar."
+  },
+  {
+    "categoria": "Organizações",
+    "titulo": "Companhia da Lâmina Livre",
+    "texto": "Mercenários com lealdades negociadas. Perfil proposto; objetivos e integrantes podem variar."
+  },
+  {
+    "categoria": "Organizações",
+    "titulo": "Herdeiros de Aethrion",
+    "texto": "Facção interessada em vestígios de poderes antigos. Perfil proposto; objetivos e integrantes podem variar."
   }
 ];
