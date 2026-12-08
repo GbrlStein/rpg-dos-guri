@@ -95,3 +95,5 @@ body>header .brand.arcane-brand{display:inline-flex;flex-direction:column;align-
 .game-guidance{border-top:1px solid #8c7954;margin-top:20px;padding-top:15px}.game-guidance h4{color:#e6c889;margin-top:12px}.game-guidance .gm-record{margin:5px 0 12px}.game-mode .gm-hp{margin:12px 0}.game-mode .game-scene .filters{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
 
 .game-mode>.game-card{margin:12px 0}.game-mode .game-scene details{background:#16271e}.game-mode .game-card:disabled{border-style:dashed}.game-mode .game-scene h3{color:#ebd29b}
+
+.game-outcome{border:2px solid #a9b989!important}.game-outcome.outcome-bad{border-color:#c28c71!important}.game-outcome .eyebrow{font-size:14px}.game-outcome .gm-record{font-size:19px;line-height:1.7}.game-outcome>button{width:100%;margin-top:12px}
