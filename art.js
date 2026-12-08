@@ -60,3 +60,16 @@ window.RPGArt=function(nome){
  frame.append(im);cap.textContent="Arte conceitual do universo";fig.append(frame,cap);
  im.addEventListener("error",()=>fig.replaceChildren(beforeInitialCreatureArt(nome)),{once:true});return fig;
 };
+
+/* Atlas HD: cinco pranchas 2 × 2, recortes de 768 × 512. */
+const atlasHDGroups={"Aurelion":["Aurelion","Ponte das Coroas","Fortaleza do Alvorecer","Estrada dos Mercadores"],"Vharak":["Vharak","Passo de Pedrafria","Vale das Geadas","Mina do Eco"],"Sylvaran":["Sylvaran","Bosque dos Ecos","Lago Velado","Santuário das Raízes"],"Qadresh":["Qadresh","Oásis da Lua","Cânion dos Ventos","Ruínas de Âmbar"],"Namaris":["Namaris","Farol das Brumas","Ilha do Horizonte","Porto das Sete Velas"]};
+const atlasHDIndex=new Map(Object.entries(atlasHDGroups).flatMap(([region,names])=>names.map((name,i)=>[name,{file:"art/atlas-"+region.toLowerCase()+".png.png",i}])));
+const beforeAtlasHD=window.RPGArt;
+window.RPGArt=function(nome){
+ const a=atlasHDIndex.get(nome);if(!a)return beforeAtlasHD(nome);
+ const fig=document.createElement("figure"),frame=document.createElement("div"),im=document.createElement("img"),cap=document.createElement("figcaption");
+ fig.className="reference-art scenery-art";frame.style.cssText="position:relative;overflow:hidden;width:100%;aspect-ratio:3/2;border-radius:6px";
+ im.src=a.file;im.alt="Arte conceitual de "+nome;im.loading="lazy";im.decoding="async";
+ im.style.cssText="position:absolute;display:block;max-width:none;max-height:none;width:200%;height:200%;left:"+(-100*(a.i%2))+"%;top:"+(-100*Math.floor(a.i/2))+"%;object-fit:fill;border:0;border-radius:0";
+ frame.append(im);cap.textContent="Arte conceitual do universo";fig.append(frame,cap);im.addEventListener("error",()=>fig.replaceChildren(beforeAtlasHD(nome)),{once:true});return fig;
+};
