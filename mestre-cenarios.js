@@ -51,7 +51,7 @@ function geometry(m){
    features.push({x:x+between(-8,8),y:y+between(-8,8),w:between(20,step-7),h:between(18,step-9),rot:between(-12,12)});
   }
  }else if(m.type==="Acampamento"){
-  rooms.push(...Array.from({length:num},(_,i)=>{const a=2*Math.PI*(i-1)/Math.max(1,num-1);return i===1?{x:450,y:300,w:50,h:50}:{x:450+245*Math.sin(a),y:300+178*Math.cos(a),w:60,h:55}}));
+  rooms.push(...Array.from({length:num},(_,i)=>{const a=2*Math.PI*(i===0?0:i-1)/Math.max(1,num-1);return i===1?{x:450,y:300,w:50,h:50}:{x:450+245*Math.sin(a),y:300+178*Math.cos(a),w:60,h:55}}));
  }else{
   rooms.push(...[{x:110,y:300},{x:300,y:130},{x:285,y:430},{x:455,y:310},{x:640,y:140},{x:650,y:430},{x:790,y:300},{x:760,y:500}].slice(0,num).map(a=>({...a,w:85,h:60})));
  }
