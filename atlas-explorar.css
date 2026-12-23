@@ -1,0 +1,16 @@
+/* Atlas: extensões independentes, preservando a arte e o tema existentes. */
+#mapa.map-zoomed{cursor:grab;touch-action:none}#mapa.map-zoomed:active{cursor:grabbing}
+.atlas-explorer{margin:16px 0}.atlas-explorer .actions button{font-size:.85rem}
+#rede-universo details{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+#rede-universo summary{cursor:pointer;color:var(--gold);font-weight:700}
+.network-graph{display:grid;grid-template-columns:minmax(130px,1fr) minmax(0,2fr);gap:26px;align-items:center;margin:18px 0}
+.network-center,.network-node{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-wrap:anywhere}
+.network-center{border-color:var(--gold);text-align:center}
+.network-center small,.network-node small{color:var(--muted);display:block;font-size:.78rem}
+.network-branches{display:grid;gap:10px;border-left:2px solid var(--line);padding-left:20px}
+.network-node{position:relative;border-left:3px solid var(--gold);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.network-node small{width:100%}.network-node button{font-size:.9rem;padding:5px 10px}
+.network-node:before{content:"";position:absolute;width:21px;left:-24px;top:50%;border-top:1px solid var(--gold)}
+.network-node[data-kind^="Aliança"]{border-left-color:#7bb895}.network-node[data-kind^="Rivalidade"]{border-left-color:#d78b80}
+.network-node[data-source="Mestre"]{border-style:dashed}
+@media(max-width:600px){.network-graph{grid-template-columns:1fr;gap:14px}.network-branches{margin-left:12px}.network-center{text-align:left}}
