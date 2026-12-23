@@ -1,0 +1,1 @@
+"use strict";window.CatalogUI.mount(document.getElementById("catalogo"),document.body.dataset.catalogo);
